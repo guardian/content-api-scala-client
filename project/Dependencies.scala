@@ -2,7 +2,7 @@ import sbt._
 
 object Dependencies {
   val scalaVersions = Seq("2.13.18")
-  val capiModelsVersion = "53.2.0"
+  val capiModelsVersion = "55.0.0-PREVIEW.manually-combine-in-story-packages-model.2026-12-03T1143.1a949d3c"
   val thriftVersion = "0.24.0"
   val commonsCodecVersion = "1.22.1"
   val scalaTestVersion = "3.2.20"
