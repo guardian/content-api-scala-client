@@ -10,12 +10,13 @@ object Dependencies {
   val mockitoVersion = "5.12.0"
   val okhttpVersion = "4.12.0"
   val glueSchemaRegistryVersion = "2.0.1"
-  val jacksonVersion = "2.22.4"
+  val jacksonVersion = "2.23.0"
   // Jackson annotations use minor-only release versions from 2.20 onwards.
   val jacksonAnnotationsVersion = "2.22"
 
   val capiModels: ModuleID = "com.gu" %% "content-api-models-scala" % capiModelsVersion
-  val scalaTest: ModuleID = "org.scalatest" %% "scalatest" % scalaTestVersion % Test `exclude`("org.mockito", "mockito-core")
+  val scalaTest: ModuleID =
+    "org.scalatest" %% "scalatest" % scalaTestVersion % Test `exclude` ("org.mockito", "mockito-core")
 
   // Note: keep libthrift at a version functionally compatible with that used in content-api-models
   // if build failures occur due to eviction / sbt-assembly mergeStrategy errors
