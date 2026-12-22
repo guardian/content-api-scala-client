@@ -2,12 +2,19 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      preview_pr:
+        description: 'Open PR number for a Maven Central preview; leave blank for a full release'
+        type: string
+        required: false
+        default: ''
 
 jobs:
   release:
-    uses: guardian/gha-scala-library-release-workflow/.github/workflows/reusable-release.yml@v2
-    permissions: { contents: write, pull-requests: write }
-    secrets:
-      SONATYPE_TOKEN: ${{ secrets.AUTOMATED_MAVEN_RELEASE_SONATYPE_TOKEN }}
-      PGP_PRIVATE_KEY: ${{ secrets.AUTOMATED_MAVEN_RELEASE_PGP_SECRET }}
-      GITHUB_APP_PRIVATE_KEY: ${{ secrets.AUTOMATED_MAVEN_RELEASE_GITHUB_APP_PRIVATE_KEY }}
+    if: github.ref == 'refs/heads/main'
+    uses: guardian/gha-scala-library-release-workflow/.github/workflows/reusable-release.yml@cf1b77c0e006c2b1059976daf9a7b0f3bfe9fc0d # v2 hardening candidate
+    permissions: { contents: write, pull-requests: read }
+    with:
+      ENVIRONMENT: release
+      PREVIEW_PR: ${{ inputs.preview_pr }}
+    secrets: inherit
