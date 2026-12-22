@@ -165,6 +165,7 @@ object CapiModelEnrichment {
         isLiveBlog -> LiveBlogDesign,
         isDeadBlog -> DeadBlogDesign,
         isWeekendRead -> WeekendEssayDesign,
+        tagExistsWithId("environment/series/wonder") -> WonderSeriesDesign,
         tagExistsWithId("tone/features") -> FeatureDesign,
         tagExistsWithId("tone/matchreports") -> MatchReportDesign,
         tagExistsWithId("tone/timelines") -> TimelineDesign,
