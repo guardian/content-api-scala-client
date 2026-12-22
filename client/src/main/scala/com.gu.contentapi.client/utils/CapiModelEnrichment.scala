@@ -257,9 +257,15 @@ object CapiModelEnrichment {
       // We separate this out from the previous isImmersive to prevent breaking the legacy designType when adding
       // the logic currently handled on Frontend. isGallery relies on Frontend metadata and so won't be added here
       // https://github.com/guardian/frontend/blob/e71dc1c521672b28399811c59331e0c2c713bf00/common/app/model/content.scala#L86
+      // Only documentary video pages, not articles sharing the series tag (e.g. behind-the-scenes pieces)
+      val isGuardianDocumentary: ContentFilter = content =>
+        content.`type` == ContentType.Video &&
+          tagExistsWithId("news/series/the-guardian-documentary")(content)
+
       val isImmersiveDisplay: ContentFilter = content =>
         isImmersive(content) ||
-          isPhotoEssay(content)
+          isPhotoEssay(content) ||
+          isGuardianDocumentary(content)
 
       def hasShowcaseImage: ContentFilter = content => {
         val hasShowcaseImage = for {
