@@ -66,6 +66,8 @@ lazy val firehoseClient = (project in file("firehose-client"))
       "at.yawk.lz4" % "lz4-java" % "1.11.4",
       // Glue's Kafka client still selects an affected Snappy release.
       "org.xerial.snappy" % "snappy-java" % "1.1.10.9",
+      // Glue and KCL still pin an affected kafka-clients 3.9.x.
+      "org.apache.kafka" % "kafka-clients" % "4.2.2",
       scalaTest,
     ) ++ Seq("schema-registry-serde", "schema-registry-common")
       .map(artifact => "software.amazon.glue" % artifact % glueSchemaRegistryVersion) ++
