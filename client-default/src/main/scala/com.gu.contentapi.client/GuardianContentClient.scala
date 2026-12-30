@@ -8,6 +8,7 @@ import okhttp3._
 
 import scala.concurrent.duration.Duration
 import scala.concurrent.{ExecutionContext, Future, Promise}
+import scala.util.Using
 
 object GuardianContentClient {
   def apply(apiKey: String): GuardianContentClient = {
@@ -49,7 +50,9 @@ class GuardianContentClient(val apiKey: String) extends ContentApiClient {
     http.newCall(req.build()).enqueue(new Callback() {
       override def onFailure(call: Call, e: IOException): Unit = promise.failure(e)
       override def onResponse(call: Call, response: Response): Unit = {
-        promise.success(HttpResponse(response.body().bytes, response.code(), response.message()))
+        promise.complete(Using(response) { r =>
+          HttpResponse(r.body().bytes(), r.code(), r.message())
+        })
       }
     })
 
