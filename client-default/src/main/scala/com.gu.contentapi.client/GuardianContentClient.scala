@@ -50,8 +50,6 @@ class GuardianContentClient(val apiKey: String) extends ContentApiClient {
     http.newCall(req.build()).enqueue(new Callback() {
       override def onFailure(call: Call, e: IOException): Unit = promise.failure(e)
       override def onResponse(call: Call, response: Response): Unit = {
-        // A body read can fail after OkHttp has already called onResponse.
-        // It will not invoke onFailure for that exception.
         promise.complete(Using(response) { r =>
           HttpResponse(r.body().bytes(), r.code(), r.message())
         })
